@@ -75,8 +75,8 @@ const arabicVowelMarks = {
   a: "\u064E", // َ Fatha
   i: "\u0650", // ِ Kasrah
   u: "\u064F", // ُ Dammah
-  e: "\u064D", // ٍ Kasratan
-  o: "\u064C", // ٌ Dammatan
+  e: "\u08F9", // ٍ E
+  o: "\u08F7", // ٌ O
   n: "\u0652"  // ْ Sukun
 };
 
@@ -320,86 +320,115 @@ function getArabicMark(character, nextCharacter) {
 // GENERAL KANA CONVERSION
 // ============================================================
 
+
 function convertKana(value, target) {
   if (target === "hebrew") {
     return convertHebrew(value);
   }
 
   const characters = [...katakanaToHiragana(value)];
+  let result = "";
+  let previousArabicLetter = "";
+  let geminateNext = false;
 
-  return characters
-    .map((character, index) => {
-      const punctuation = punctuationMap[character];
+  characters.forEach((character, index) => {
+    const punctuation = punctuationMap[character];
 
-      if (punctuation) {
-        return punctuation[target];
+    if (punctuation) {
+      result += punctuation.arabic;
+      previousArabicLetter = "";
+      geminateNext = false;
+      return;
+    }
+
+    // Small っ: omit ع and add shaddah to the following consonant.
+    if (character === "っ") {
+      geminateNext = true;
+      return;
+    }
+
+    // Other small kana are represented by the preceding kana.
+    if (smallKana.has(character)) {
+      return;
+    }
+
+    // Digits
+    if (digits.has(character)) {
+      let retChar = arabicDigits[character];
+      const previousCharacter = characters[index - 1];
+
+      if (
+        previousCharacter &&
+        !(
+          /\s/.test(previousCharacter) ||
+          punctuationMap[previousCharacter] ||
+          digits.has(previousCharacter)
+        )
+      ) {
+        retChar = " " + retChar;
       }
 
-      // Small kana are represented by the preceding kana.
-      if (smallKana.has(character)) {
-        return "";
+      const nextChar = characters[index + 1];
+
+      if (
+        nextChar &&
+        !(
+          /\s/.test(nextChar) ||
+          punctuationMap[nextChar] ||
+          digits.has(nextChar)
+        )
+      ) {
+        retChar += " ";
       }
 
-      // Digits
-      if (digits.has(character)) {
-        let retChar =
-          target === "arabic"
-            ? arabicDigits[character]
-            : character;
+      result += retChar;
+      previousArabicLetter = "";
+      geminateNext = false;
+      return;
+    }
 
-        const previousCharacter = characters[index - 1];
+    // Long vowel mark
+    if (character === "ー") {
+      result += getLongVowelLetter(
+        characters[index - 1],
+        "arabic"
+      );
+      previousArabicLetter = "";
+      geminateNext = false;
+      return;
+    }
 
-        if (
-          previousCharacter &&
-          (
-            previousCharacter === undefined ||
-            /\s/.test(previousCharacter) ||
-            punctuationMap[previousCharacter] ||
-            digits.has(previousCharacter)
-          )
-        ) {
-          // No leading space
-        } else {
-          retChar = " " + retChar;
-        }
+    const letter = kanaMap[character]?.arabic ?? character;
+    const nextCharacter = characters[index + 1];
 
-        const nextChar = characters[index + 1];
+    if (kanaMap[character]) {
+      // Replace repeated consecutive letters with ى.
+      const outputLetter =
+        letter === previousArabicLetter ? "ى" : letter;
 
-        if (
-          nextChar &&
-          (
-            nextChar === undefined ||
-            /\s/.test(nextChar) ||
-            punctuationMap[nextChar] ||
-            digits.has(nextChar)
-          )
-        ) {
-          // No trailing space
-        } else {
-          retChar = retChar + " ";
-        }
+      result += outputLetter;
 
-        return retChar;
+      // Add shaddah when preceded by small っ.
+      if (geminateNext) {
+        result += "\u0651";
       }
 
-      // Long vowel mark
-      if (character === "ー") {
-        const previousCharacter = characters[index - 1];
-        return getLongVowelLetter(previousCharacter, target);
-      }
+      // Preserve Arabic vowel marks.
+      result += getArabicMark(character, nextCharacter);
 
-      const letter = kanaMap[character]?.[target] ?? character;
-      const nextCharacter = characters[index + 1];
+      previousArabicLetter = letter;
+      geminateNext = false;
+      return;
+    }
 
-      if (target === "arabic" && kanaMap[character]) {
-        const mark = getArabicMark(character, nextCharacter);
-        return letter + mark;
-      }
+    result += letter;
+    previousArabicLetter = "";
+    geminateNext = false;
+  });
 
-      return letter;
-    })
-    .join("");
+  return result;
 }
+
 
 
 // ============================================================
