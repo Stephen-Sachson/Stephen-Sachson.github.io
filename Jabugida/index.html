@@ -21,6 +21,7 @@
     .brand { font-size: 24px; font-weight: 700; letter-spacing: .04em; }
     .eyebrow { color: var(--muted); font-size: 22px; }
     main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 80px 0; }
+    .hero-image { display: block; align-self: center; width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 0 28px; }
     .kicker { margin: 0 0 14px; color: var(--green); font-size: 22px; font-weight: 700; letter-spacing: .12em; }
     h1 { max-width: 700px; margin: 0; font-size: clamp(44px, 8vw, 82px); line-height: .98; letter-spacing: -.045em; font-weight: 650; overflow-wrap: anywhere; }
     .intro { max-width: 530px; margin: 22px 0 46px; color: var(--muted); font-size: 26px; line-height: 1.55; }
@@ -43,6 +44,7 @@
       .page { width: calc(100% - 32px); padding-top: max(22px, env(safe-area-inset-top)); }
       header { align-items: flex-start; flex-direction: column; gap: 5px; }
       main { padding: 48px 0; }
+      .hero-image { width: clamp(112px, 34vw, 168px); margin-bottom: 22px; }
       h1 { font-size: clamp(40px, 11vw, 60px); }
       .intro { margin: 18px 0 30px; font-size: 26px; }
       .panel { padding: 16px; }
@@ -69,6 +71,7 @@
       <div class="eyebrow">Ggendaif nihongof moji</div>
     </header>
     <main>
+      <img class="hero-image" src="ai.webp" alt="Jabugida logo" width="864" height="864">
       <p class="kicker">Aabugida mojil deau</p>
       <h1>Sxxxxxxxxxxxxxseishoxxxxxxxhouwo jixxxxxxxbunde kangaeru houga ta xxxxxxxxxxxxxxxxxxxxxxxxnoshiiyo.</h1>
       <p class="intro">Kkovl nyuuryoku shite mitexne. A<span class="system-font">qwerty</span>kiiboudode tekisutowo nyuuryokudekimasu. Ggoujiwo kowasulwa <span class="system-font">"x"</span>wo oshite. <br>A5tsuf ryakugo: lwaxni, fwaxno, qwaxna, vwa odoriji, Awa kashiramoji. </p>
