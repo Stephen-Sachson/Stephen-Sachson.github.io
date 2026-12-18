@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stephen's Games</title>
+    <title>Stephen's Projects</title>
     <style>
         :root {
             color-scheme: dark;
@@ -80,13 +80,13 @@
             line-height: 1.7;
         }
 
-        .games {
+        .projects {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
-        .game-card {
+        .project-card {
             position: relative;
             display: grid;
             min-height: 270px;
@@ -102,7 +102,7 @@
             transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
         }
 
-        .game-card::before {
+        .project-card::before {
             position: absolute;
             inset: auto -18% -42% auto;
             width: 260px;
@@ -115,15 +115,15 @@
             z-index: -1;
         }
 
-        .game-card:hover,
-        .game-card:focus-visible {
+        .project-card:hover,
+        .project-card:focus-visible {
             transform: translateY(-6px);
             background: var(--panel-strong);
             border-color: color-mix(in srgb, var(--accent), white 18%);
             outline: none;
         }
 
-        .game-card:focus-visible {
+        .project-card:focus-visible {
             box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18), 0 22px 70px rgba(0, 0, 0, 0.28);
         }
 
@@ -134,6 +134,11 @@
         .snake {
             --accent: var(--snake);
         }
+
+        .quantum { --accent: #34415e; }
+        .abjad { --accent: #55b8c9; }
+        .kana { --accent: #c586f2; }
+        .jabugida { --accent: #e8a55a; }
 
         .icon {
             width: 92px;
@@ -159,13 +164,13 @@
             border-radius: 12px;
         }
 
-        .game-card h2 {
+        .project-card h2 {
             margin: 0 0 8px;
             font-size: clamp(1.55rem, 3vw, 2.1rem);
             letter-spacing: 0;
         }
 
-        .game-card p {
+        .project-card p {
             max-width: 31rem;
             margin: 0;
             color: var(--muted);
@@ -200,11 +205,11 @@
                 padding-top: 36px;
             }
 
-            .games {
+            .projects {
                 grid-template-columns: 1fr;
             }
 
-            .game-card {
+            .project-card {
                 min-height: 240px;
                 padding: 22px;
             }
@@ -226,21 +231,21 @@
 <body>
     <main class="page">
         <section class="shell" aria-labelledby="page-title">
-            <p class="eyebrow">Game Portal</p>
-            <h1 id="page-title">Pick a game and start playing.</h1>
-            <p class="intro">A quick launch page for Stephen's browser games. Choose a card below and it will open in a new tab.</p>
+            <p class="eyebrow">Project Portal</p>
+            <h1 id="page-title">A collection of things I've made.</h1>
+            <p class="intro">Browse games, language tools, and other projects. Choose a card to open it in a new tab.</p>
 
-            <div class="games" aria-label="Available games">
-                <a class="game-card baseball" href="https://stephen-sachson.github.io/GameInfo/baseball0d/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Baseball 0D in a new tab">
+            <div class="projects" aria-label="Available projects">
+                <a class="project-card baseball" href="https://stephen-sachson.github.io/GameInfo/baseball0d/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Baseball 0D in a new tab">
                     <span class="icon" aria-hidden="true">
                         <img src="./GameInfo/baseball0d/icon.png" alt="">
                     </span>
                     <h2>Baseball 0D</h2>
-                    <p>Step into a fast, compact baseball experience built for quick browser play.</p>
+                    <p>A naked-eye 3D baseball batting game on mobile devices.</p>
                     <span class="launch">Play Baseball</span>
                 </a>
 
-                <a class="game-card snake" href="https://stephen-sachson.github.io/webGames/Snake/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Snake in a new tab">
+                <a class="project-card snake" href="https://stephen-sachson.github.io/webGames/Snake/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Snake in a new tab">
                     <span class="icon" aria-hidden="true">
                         <svg viewBox="0 0 64 64" role="img">
                             <rect x="10" y="10" width="44" height="44" rx="10" fill="currentColor" opacity="0.16"></rect>
@@ -254,7 +259,7 @@
                     <span class="launch">Play Snake</span>
                 </a>
 
-                <a class="game-card" href="https://stephen-sachson.github.io/webGames/QuantumSiege/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Quantum Siege in a new tab">
+                <a class="project-card quantum" href="https://stephen-sachson.github.io/webGames/QuantumSiege/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Quantum Siege in a new tab">
                     <span class="icon" aria-hidden="true">
                         <svg viewBox="0 0 64 64" role="img">
                             <circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="4"></circle>
@@ -265,7 +270,28 @@
                     </span>
                     <h2>Quantum Siege</h2>
                     <p>Enter the battlefield and defend your position in Quantum Siege.</p>
-                    <span class="launch">Play Quantum Siege</span>
+                    <span class="launch">Explore Quantum Siege</span>
+                </a>
+
+                <a class="project-card abjad" href="./GameInfo/abjadnihongo/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Abjad日本語 in a new tab">
+                    <span class="icon" aria-hidden="true"><span lang="ja" style="font-size: 2.5rem; font-weight: 700;">あ</span></span>
+                    <h2>Abjad日本語</h2>
+                    <p>A consonant-first input method inspired by Farsi letters, designed for typing Japanese.</p>
+                    <span class="launch">Explore Abjad日本語</span>
+                </a>
+
+                <a class="project-card kana" href="./convertor/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Kana converter in a new tab">
+                    <span class="icon" aria-hidden="true"><span lang="ja" style="font-size: 2.5rem; font-weight: 700;">カ</span></span>
+                    <h2>Kana converter</h2>
+                    <p>Convert Japanese kana into Arabic and Hebrew letters.</p>
+                    <span class="launch">Open converter</span>
+                </a>
+
+                <a class="project-card jabugida" href="./Jabugida/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Jabugida in a new tab">
+                    <span class="icon" aria-hidden="true"><span style="font-size: 2.5rem; font-weight: 700;">J</span></span>
+                    <h2>Jabugida</h2>
+                    <p>Abugida adapted to Japanese language.</p>
+                    <span class="launch">Explore Jabugida</span>
                 </a>
 
             </div>
